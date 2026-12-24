@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import {
     Container,
     Divider,
@@ -15,7 +16,9 @@ import AppShell from "../app-shell";
 import PaymentOptionsSection from "../components/payment-section";
 import SponsorsSection from "../components/sponsors-section";
 import SponsorDialog, { Sponsor } from "../components/sponsor-dialog";
+import StoryMarkdown from "../components/story-markdown";
 import { EVENT_CONFIG } from "@/app/event-config";
+import { CURRENT_BENEFICIARY } from "@/app/story-config";
 
 export default function CharityPage() {
 
@@ -58,7 +61,7 @@ export default function CharityPage() {
         <AppShell menuType="charity">
             <Container maxWidth="lg" sx={{ py: 5 }}>
 
-                {/* 🟣 AKTUÁLNÍ BENEFICIENT – připravujeme */}
+                {/* 🟣 AKTUÁLNÍ BENEFICIENT */}
                 <Box id="beneficient">
                     <Card
                         elevation={1}
@@ -73,15 +76,34 @@ export default function CharityPage() {
                                 Benefiční příběh {EVENT_CONFIG.year}
                             </Typography>
 
-                            <Typography variant="h3" component="h1" fontWeight={700} sx={{ mt: 1, mb: 2 }}>
-                                Příběh připravujeme
+                            <Typography variant="h3" component="h1" fontWeight={700} sx={{ mt: 1, mb: 3 }}>
+                                {CURRENT_BENEFICIARY.name} ({CURRENT_BENEFICIARY.birthYear})
                             </Typography>
 
-                            <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 760, lineHeight: 1.8 }}>
-                                Hrdinu aktuálního ročníku zatím vybíráme. Jakmile bude vše potvrzené,
-                                doplníme sem jeho příběh, fotografie a informace o tom, kde vaše podpora
-                                pomůže nejvíce.
-                            </Typography>
+                            <Box
+                                sx={{
+                                    display: "grid",
+                                    gridTemplateColumns: { xs: "1fr", md: "3fr 2fr" },
+                                    gap: { xs: 3, md: 5 },
+                                    alignItems: "start",
+                                }}
+                            >
+                                <StoryMarkdown storyPath={CURRENT_BENEFICIARY.storyPath} />
+
+                                <Box sx={{ display: "grid", gap: 2, order: { xs: -1, md: 0 } }}>
+                                    {CURRENT_BENEFICIARY.photos.map((photo) => (
+                                        <Image
+                                            key={photo.src}
+                                            src={photo.src}
+                                            alt={photo.alt}
+                                            width={photo.width}
+                                            height={photo.height}
+                                            sizes="(max-width: 900px) 100vw, 440px"
+                                            style={{ width: "100%", height: "auto", borderRadius: 12 }}
+                                        />
+                                    ))}
+                                </Box>
+                            </Box>
                         </CardContent>
                     </Card>
                 </Box>

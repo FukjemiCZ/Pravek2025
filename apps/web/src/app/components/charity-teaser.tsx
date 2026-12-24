@@ -1,8 +1,12 @@
 import { Box, Typography, Button, Card, CardContent } from "@mui/material";
+import Image from "next/image";
 import Link from "next/link";
 import { EVENT_CONFIG } from "@/app/event-config";
+import { CURRENT_BENEFICIARY } from "@/app/story-config";
 
 export default function CharityTeaser() {
+  const photo = CURRENT_BENEFICIARY.photos[0];
+
   return (
     <Card sx={{ p: 2, borderRadius: 3 }}>
       <CardContent>
@@ -11,17 +15,32 @@ export default function CharityTeaser() {
         </Typography>
 
         <Typography variant="h5" fontWeight={700} gutterBottom>
-          Příběh připravujeme
+          {CURRENT_BENEFICIARY.name}
         </Typography>
 
-        <Typography variant="body1" color="text.secondary" paragraph>
-          Hrdinu aktuálního ročníku zatím vybíráme. Jakmile bude vše potvrzené,
-          doplníme jeho příběh a informace o tom, kde vaše podpora pomůže nejvíce.
-        </Typography>
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: { xs: "column", sm: "row" },
+            gap: 3,
+            alignItems: { sm: "center" },
+          }}
+        >
+          <Box sx={{ width: { xs: "100%", sm: 280 }, flexShrink: 0 }}>
+            <Image
+              src={photo.src}
+              alt={photo.alt}
+              width={photo.width}
+              height={photo.height}
+              sizes="(max-width: 600px) 100vw, 280px"
+              style={{ width: "100%", height: "auto", borderRadius: 12, display: "block" }}
+            />
+          </Box>
 
-        <Typography variant="body1" color="text.secondary" paragraph>
-          Eliščin příběh na webu zůstává zachovaný jako předchozí benefiční příběh.
-        </Typography>
+          <Typography variant="body1" color="text.secondary">
+            {CURRENT_BENEFICIARY.teaser}
+          </Typography>
+        </Box>
 
         <Box mt={2}>
           <Button
