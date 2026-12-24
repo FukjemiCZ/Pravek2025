@@ -5,8 +5,27 @@ export type StoryDefinition = {
 };
 
 export const CURRENT_BENEFICIARY = {
-  name: "Připravujeme",
-  status: "preparing",
+  name: "Vítězslav Souček",
+  birthYear: "2015",
+  nameAccusative: "Vítka",
+  nameDative: "Vítkovi",
+  teaser:
+    "Vítek je veselý kluk, který miluje hudbu, zajímavé zvuky a společnost ostatních dětí. Žije s dětskou mozkovou obrnou, epilepsií a centrální zrakovou poruchou. Výtěžek ročníku mu pomůže zaplatit neurorehabilitační cvičení v centru Sarema Liberec.",
+  storyPath: "/vitek-story.md",
+  photos: [
+    {
+      src: "/img/beneficient/vitek/01.webp",
+      alt: "Usmívající se Vítek",
+      width: 1600,
+      height: 1066,
+    },
+    {
+      src: "/img/beneficient/vitek/02.webp",
+      alt: "Vítek se směje vedle černobílého psa",
+      width: 1205,
+      height: 1600,
+    },
+  ],
 } as const;
 
 const ELISKA_STORY: StoryDefinition = {

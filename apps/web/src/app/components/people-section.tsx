@@ -13,6 +13,8 @@ import {
   CardMedia,
 } from "@mui/material";
 import DynamicButton from "@/app/components/dynamic-button";
+import { EVENT_CONFIG } from "@/app/event-config";
+import { CURRENT_BENEFICIARY } from "@/app/story-config";
 interface PersonResult {
   Platba: string;
   Stav: string;
@@ -229,7 +231,7 @@ export default function PeopleSection() {
                           <strong>Číslo účtu:</strong> 2887773010/3030
                         </Typography>
                         <Typography variant="body2">
-                          <strong>Poznámka:</strong> Pravěk Pro Elišku 2026 + {person.Jméno} {person.Přijmení}
+                          <strong>Poznámka:</strong> Pravěk Pro {CURRENT_BENEFICIARY.nameAccusative} {EVENT_CONFIG.year} + {person.Jméno} {person.Přijmení}
                         </Typography>
                         <Typography variant="body2" mt={2}>
                           V případě, že se na startovku nedostaneš, platbu považujeme za dobrovolnou podporu a nebudeme ji vracet.

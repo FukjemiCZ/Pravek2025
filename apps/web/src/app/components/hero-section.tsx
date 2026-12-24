@@ -13,6 +13,7 @@ import {
 } from "@mui/material";
 import DynamicButton from "@/app/components/dynamic-button";
 import { EVENT_CONFIG } from "@/app/event-config";
+import { CURRENT_BENEFICIARY } from "@/app/story-config";
 
 const REGISTRATION_OPEN_DATE = new Date(EVENT_CONFIG.registrationOpenDateTimeIso);
 
@@ -168,7 +169,7 @@ export default function HeroSection() {
             <Typography variant="body2" sx={{ mt: 1 }}>
               <strong>Poznámka:</strong>
               <br />
-              Pravěk Pro Elišku {EVENT_CONFIG.year} + jméno příjmení
+              Pravěk Pro {CURRENT_BENEFICIARY.nameAccusative} {EVENT_CONFIG.year} + jméno příjmení
             </Typography>
           </Box>
 
@@ -179,7 +180,7 @@ export default function HeroSection() {
           </Typography>
 
           <Typography variant="body2" sx={{ mt: 1 }}>
-            Vaše štědrost pomůže Elišce tam, kde je to nejvíce potřeba.
+            Vaše štědrost pomůže {CURRENT_BENEFICIARY.nameDative} tam, kde je to nejvíce potřeba.
             <br />
             <strong>Děkujeme za vaši podporu.</strong>
           </Typography>
